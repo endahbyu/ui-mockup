@@ -54,6 +54,15 @@ $('#dur').addEventListener('change',e=>{dur=+e.target.value;gambar();simpan()});
 $('#form').addEventListener('input',simpan);
 $('#form').addEventListener('submit',e=>{e.preventDefault();$('#msg').textContent='This is a concept page, so your request hasn’t been sent to anyone.'});
 $('#strip').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();$(`[data-go="${d}"]`).click()}});
+// Rental terms. Wide screens show one topic with one answer; phones list every question and open answers in place
+const HP=matchMedia('(max-width:760px)'), QA=$$('.qa');
+const buka=(b,on)=>{b.setAttribute('aria-expanded',on);$('#'+b.getAttribute('aria-controls')).hidden=!on};
+const topik=i=>{QA.forEach((g,n)=>g.hidden=n!==i);$$('#topics button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i))};
+const tata=()=>QA.forEach((g,n)=>g.querySelectorAll('button').forEach((b,m)=>buka(b,m===0&&(!HP.matches||n===0))));
+$('#topics').addEventListener('click',e=>{const b=e.target.closest('button');if(b)topik(+b.dataset.t)});
+QA.forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(HP.matches)buka(b,b.getAttribute('aria-expanded')!=='true');else g.querySelectorAll('button').forEach(x=>buka(x,x===b))}));
+HP.addEventListener('change',tata);tata();topik(0);
 // Phone menu: a native dialog, so focus stays inside it and Esc closes it
 const menu=$('#menu');
 let sentuh=false; // opened by tap or mouse: don't leave a focus mark on the Menu button afterwards

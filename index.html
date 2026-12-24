@@ -2,7 +2,7 @@
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
-<title>Room on Loan, designer furniture rental</title>
+<title>JW Home, designer furniture rental</title>
 <meta name="claude:search" content="Concept landing page for a premium home furniture rental business, in US English with prices in US dollars. Visitors browse rooms and a catalog, compare monthly rent by term, build a rental list, read the deposit and return terms, and see an appointment form. Minimalist look with warm interior photography, off-white and stone grounds, and deep maroon text. Also: furniture subscription website, furniture leasing page.">
 <meta name="description" content="Designer sofas, chairs, and tables, rented by the month. Delivered, placed, and picked up.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,7 +14,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header id="top">
-  <a class="brand" href="#top">Room on Loan</a>
+  <a class="brand" href="#top">JW Home</a>
   <nav aria-label="Main">
     <a href="#rooms">Rooms</a><a href="#catalog">Catalog</a><a href="#how">How it works</a><a href="#terms">Terms</a>
   </nav>
@@ -27,7 +27,7 @@
 
 <dialog id="menu" aria-label="Menu">
   <div class="bar" tabindex="-1" autofocus>
-    <a class="brand" href="#top">Room on Loan</a>
+    <a class="brand" href="#top">JW Home</a>
     <div class="box">
       <a href="#request"><span class="vh">Rental list, pieces: </span><span data-count>0</span></a>
       <button type="button" id="close">Close</button>
@@ -103,10 +103,10 @@
   <h2 class="label">How it works</h2>
   <div>
     <p class="lead">Rent good furniture for as long as it suits you, then change it when your home changes.</p>
-    <ol class="trio">
-      <li><p class="small">Step 1</p><img src="img/m-leather.jpg" alt="Tufted tan leather" loading="lazy"><h3>Choose your pieces</h3><p class="small">Start with a material you like to live with, or send us a floor plan and we’ll suggest an arrangement. Then pick a term of 3, 6, or 12 months.</p></li>
-      <li><p class="small">Step 2</p><img src="img/flex.jpg" alt="Gray sofa and round table seen through a doorway" loading="lazy" style="object-position:50% 85%"><h3>We handle the rest</h3><p class="small">We carry everything in, assemble it, and place it where you want it. Before we leave, we photograph each piece and give you a copy of the record.</p></li>
-      <li><p class="small">Step 3</p><img src="img/m-wool.jpg" alt="Yellow woven upholstery with covered buttons" loading="lazy"><h3>Extend, exchange, or return</h3><p class="small">Tell us two weeks before your term ends. Keep a piece longer, trade it for another, or have us pick it up.</p></li>
+    <ol class="steps">
+      <li><p class="num"><span class="vh">Step </span><span>1</span></p><h3>Choose your pieces</h3><p class="small">Start with a material you like to live with, or send us a floor plan and we’ll suggest an arrangement. Then pick a term of 3, 6, or 12 months.</p><img src="img/m-leather.jpg" alt="Tufted tan leather" loading="lazy"></li>
+      <li><p class="num"><span class="vh">Step </span><span>2</span></p><h3>We handle the rest</h3><p class="small">We carry everything in, assemble it, and place it where you want it. Before we leave, we photograph each piece and give you a copy of the record.</p><img src="img/flex.jpg" alt="Gray sofa and round table seen through a doorway" loading="lazy" style="object-position:50% 85%"></li>
+      <li><p class="num"><span class="vh">Step </span><span>3</span></p><h3>Extend, exchange, or return</h3><p class="small">Tell us two weeks before your term ends. Keep a piece longer, trade it for another, or have us pick it up.</p><img src="img/m-wool.jpg" alt="Yellow woven upholstery with covered buttons" loading="lazy"></li>
     </ol>
   </div>
 </section>
@@ -141,16 +141,34 @@
 </section>
 
 <section class="row" id="terms">
-  <h2 class="label">Rental terms</h2>
+  <div>
+    <h2 class="label">Rental terms</h2>
+    <div class="filter" id="topics" role="group" aria-label="Topic"><button type="button" data-t="0" aria-pressed="true">Term and cost</button><button type="button" data-t="1" aria-pressed="false">Delivery</button><button type="button" data-t="2" aria-pressed="false">Care</button><button type="button" data-t="3" aria-pressed="false">Ending a rental</button></div>
+  </div>
   <div>
     <p class="lead">Here’s everything to know before a piece comes home with you.</p>
-    <div class="notes">
-      <div><h3>Deposit</h3><p class="small">One month’s rent, paid when you confirm. We return it within 14 days of pickup, less any repair costs we’ve agreed with you.</p></div>
-      <div><h3>Minimum term</h3><p class="small">Three months. The longer you rent, the lower the monthly rate.</p></div>
-      <div><h3>Delivery</h3><p class="small">Delivery, assembly, and pickup are included within the city. Farther out, we quote by distance.</p></div>
-      <div><h3>Damage</h3><p class="small">Let us know as soon as it happens. Most things can be repaired.</p></div>
-      <div><h3>Returns</h3><p class="small">Give us two weeks’ notice and we’ll arrange pickup for the last day of your term. If you keep a piece past that date, it continues at your current monthly rate.</p></div>
-      <div><h3>Keeping a piece</h3><p class="small">Some pieces can be purchased. Ask for a price before your term ends.</p></div>
+    <div class="qa" id="qa0">
+      <h3 class="qt">Term and cost</h3>
+      <h4><button type="button" aria-expanded="false" aria-controls="a00">How long do I need to rent?</button></h4><p id="a00">Three months is the minimum. You can also choose 6 or 12 months, and the longer you rent, the lower the monthly rate.</p>
+      <h4><button type="button" aria-expanded="false" aria-controls="a01">How much is the deposit?</button></h4><p id="a01">One month’s rent, paid when you confirm.</p>
+      <h4><button type="button" aria-expanded="false" aria-controls="a02">When do I get my deposit back?</button></h4><p id="a02">Within 14 days of pickup, less any repair costs we’ve agreed with you.</p>
+    </div>
+    <div class="qa" id="qa1">
+      <h3 class="qt">Delivery</h3>
+      <h4><button type="button" aria-expanded="false" aria-controls="a10">What does delivery include?</button></h4><p id="a10">We carry everything in, assemble it, and place it where you want it. Delivery, assembly, and pickup are included within the city.</p>
+      <h4><button type="button" aria-expanded="false" aria-controls="a11">Do you deliver outside the city?</button></h4><p id="a11">Yes. Farther out, we quote by distance.</p>
+      <h4><button type="button" aria-expanded="false" aria-controls="a12">How do you record the condition of a piece?</button></h4><p id="a12">Before we leave, we photograph each piece and give you a copy of the record.</p>
+    </div>
+    <div class="qa" id="qa2">
+      <h3 class="qt">Care</h3>
+      <h4><button type="button" aria-expanded="false" aria-controls="a20">What if I damage something?</button></h4><p id="a20">Let us know as soon as it happens. Most things can be repaired. We’ll look at the piece with you and share the repair cost first.</p>
+      <h4><button type="button" aria-expanded="false" aria-controls="a21">Do I pay for everyday wear?</button></h4><p id="a21">No. Fine scratches and a gradual change in tone are part of living with good materials, and they never come out of your deposit.</p>
+    </div>
+    <div class="qa" id="qa3">
+      <h3 class="qt">Ending a rental</h3>
+      <h4><button type="button" aria-expanded="false" aria-controls="a30">How do I return a piece?</button></h4><p id="a30">Give us two weeks’ notice and we’ll arrange pickup for the last day of your term.</p>
+      <h4><button type="button" aria-expanded="false" aria-controls="a31">What if I keep it past the end date?</button></h4><p id="a31">Your rental continues at your current monthly rate.</p>
+      <h4><button type="button" aria-expanded="false" aria-controls="a32">Can I buy a piece I’ve rented?</button></h4><p id="a32">Some pieces can be purchased. Ask for a price before your term ends.</p>
     </div>
   </div>
 </section>
@@ -191,8 +209,13 @@
 </main>
 
 <footer>
-  <a class="word" href="#top">Room on Loan</a>
-  <p>Concept page. The name, prices, dimensions, and terms are samples.</p>
+  <div class="foot">
+    <p>Designer furniture, rented by the month.</p>
+    <ul><li><a href="#rooms">Rooms</a></li><li><a href="#catalog">Catalog</a></li><li><a href="#how">How it works</a></li></ul>
+    <ul><li><a href="#terms">Rental terms</a></li><li><a href="#visit">Visit us</a></li><li><a href="#request">Book an appointment</a></li></ul>
+  </div>
+  <a class="word" href="#top" aria-label="JW Home, back to top">JW Home</a>
+  <p>Concept page. Prices, dimensions, and terms are samples.</p>
   <details><summary>Photo credits</summary><p id="credits"></p></details>
 </footer>
 <script src="app.js"></script>
