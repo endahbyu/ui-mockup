@@ -1,0 +1,206 @@
+:root{color-scheme:light;--bg:#fafaf9;--ink:#4a0a05;--soft:#7a4a45;--line:#4a0a0580;--tan:#ccc6b4;--night:#101211;--g:clamp(16px,7vw,130px);--side:clamp(150px,20vw,250px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;object-fit:cover;background:var(--tan)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:400;line-height:1.12;text-wrap:balance}
+a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.skip{position:fixed;left:16px;top:-60px;z-index:9;background:var(--bg);padding:12px 16px}.skip:focus{top:12px}
+
+header{position:fixed;inset:0 0 auto;z-index:5;display:grid;grid-template-columns:var(--side) 1fr auto;align-items:center;padding:0 var(--g);height:64px;color:#fff;transition:background .25s,color .25s}
+header.solid{background:var(--bg);color:var(--ink);}
+header a{text-decoration:none;padding:12px 0}header a:hover{text-decoration:underline}
+.brand{font-weight:500;font-size:20px;letter-spacing:-.02em}
+nav{display:flex;gap:32px}
+
+.hero{position:relative;height:100svh;min-height:560px;max-height:1100px;background:#1b0f07;color:#fff}
+.hero img{height:100%;object-position:50% 72%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0007,transparent 20%,transparent 32%,#120800b3 66%,#120800e6)}
+.hero-in{position:absolute;z-index:1;inset:auto var(--g) clamp(24px,5vh,48px);display:grid;grid-template-columns:1.5fr 1fr;gap:24px 60px;align-items:end}
+h1{font-size:clamp(30px,2.7vw,40px);letter-spacing:-.01em;line-height:1.15;max-width:13em}
+.hero p{max-width:26em;margin-bottom:20px}
+
+/* Add to list: a bar on the photo. With a mouse it slides in on hover or keyboard focus; on touch screens it always shows */
+.add{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;border:0;border-radius:0;font-size:15px;text-align:left}
+.add svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.3}
+.pic .add{position:absolute;inset:auto -1px -1px;width:calc(100% + 2px);padding:10px 15px 11px;background:var(--bg);transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .2s,background .2s,color .2s}
+.pic .add:focus-visible{outline-offset:-5px}
+.pic .add[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(hover:hover){
+  .pic .add[aria-pressed=false]{opacity:0;transform:translateY(100%)}
+  article:hover .add[aria-pressed=false],.pic .add[aria-pressed=false]:focus-visible{opacity:1;transform:none}
+  .pic .add[aria-pressed=false]:hover{background:var(--tan)}
+}
+.buy .add{align-self:flex-start;padding:10px 0;background:none}
+.buy .add:hover{text-decoration:underline;text-underline-offset:4px}
+
+.row{display:grid;grid-template-columns:var(--side) minmax(0,1fr);padding:0 var(--g);margin-top:clamp(80px,11vw,150px)}
+.row>*{border-top:1px solid var(--line);padding-top:14px}
+.row>:first-child{margin-right:12px}
+.label{font-size:15px;line-height:1.5}
+.lead{font-size:18px;line-height:1.3;max-width:28em;text-wrap:pretty}
+
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:44px calc(var(--g)*-1) 0 0;padding-right:var(--g);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+figure{position:relative;flex:0 0 clamp(250px,33vw,470px);scroll-snap-align:start;overflow:hidden}
+figure img{aspect-ratio:4/5;transition:transform .6s}figure:hover img{transform:scale(1.02)}
+figcaption{padding-top:10px;font:400 24px/1.3 'Libre Baskerville',serif}
+.arrows{display:flex;justify-content:flex-end;gap:4px;margin-top:8px}
+.arrows button{width:48px;height:48px;border:0;background:none;font-size:22px}.arrows button:hover{background:var(--tan)}
+
+.feature{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);gap:32px}
+.shots{display:grid;gap:12px}.shots img{aspect-ratio:1.12;object-position:45% 50%}
+.buy{display:flex;flex-direction:column;align-items:stretch}
+.buy h3{font-size:26px;margin-bottom:12px}
+fieldset{border:0;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,1fr)}
+legend{padding:0 0 8px}
+fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;opacity:0;inset:0}
+fieldset span{display:grid;place-items:center;min-height:48px;border:1px solid var(--ink);margin-left:-1px}
+fieldset label:first-of-type span{margin-left:0}
+fieldset label:hover span{background:#ccc6b466}fieldset input:checked+span{background:var(--ink);color:#fff}
+fieldset input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.price{margin:24px 0}.price strong{font-weight:400;font-size:32px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:auto 1fr}
+dt,dd{border-top:1px solid var(--line);padding:9px 0}dd{text-align:right;font-variant-numeric:tabular-nums}
+.buy dl{margin-bottom:24px}
+
+.filter{display:grid;justify-items:start;margin-top:20px}
+.filter button{border:0;background:none;padding:7px 0;color:var(--soft)}
+.filter button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.filter [aria-pressed=true]{color:var(--ink)}.filter [aria-pressed=true]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:8px;vertical-align:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 12px}
+.grid article{display:flex;flex-direction:column}
+.pic{position:relative;overflow:hidden;margin-bottom:12px}.pic img{aspect-ratio:1;transition:transform .6s}.grid article:hover img{transform:scale(1.03)}
+.grid h3{font-size:19px;line-height:1.35}.grid p{color:var(--soft)}
+
+.small{font-size:15px;line-height:1.4}
+.big{font-size:clamp(22px,1.9vw,26px);line-height:1.25;text-wrap:pretty}
+.text{display:inline-block;font-size:15px;padding:12px 0;text-decoration:none}.text:hover{text-decoration:underline}
+h3{font-size:18px;line-height:1.25}
+.trio,.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 12px;margin-top:44px}
+.trio img{aspect-ratio:1/1.05;margin:10px 0 12px}.trio h3{margin-bottom:12px}.trio li>p:last-child,.notes p{max-width:28em;padding-right:12px}
+.notes>div{border-top:1px solid var(--line);padding-top:12px}.notes h3{margin-bottom:20px}
+.notes dl{max-width:260px}.notes dt,.notes dd{border:0;padding:2px 0}
+.band{margin-top:clamp(80px,11vw,150px);padding:64px 0 72px;background:linear-gradient(transparent,#d3cebf 36px,#d3cebf calc(100% - 36px),transparent)}
+.band .row{margin:0}
+.say{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12px;padding-top:44px}.say img{width:min(190px,70%);aspect-ratio:4/5;justify-self:center}.say .big{max-width:24em}
+.band .notes{margin-top:64px}
+
+.dark{margin-top:clamp(40px,6vw,90px);background:var(--night);color:#f2efe8;display:grid;grid-template-columns:1.25fr 1fr}
+.dark img{height:100%;min-height:clamp(420px,52vw,760px);object-position:30% 50%}
+.dark div{padding:clamp(40px,4vw,64px) var(--g)}
+.dark h2{font:400 clamp(26px,2.2vw,32px)/1.2 'Libre Baskerville',serif;letter-spacing:-.02em;margin-bottom:28px}
+.dark p{max-width:32em;margin-top:16px;color:#d8d3c8}
+
+.say2{display:grid;grid-template-columns:1fr 1.1fr;gap:12px}
+.duo{display:grid;grid-template-columns:1fr 1.54fr;gap:12px;align-items:start;margin-top:44px}.duo img{aspect-ratio:4/5}.duo img:first-child{aspect-ratio:3/2;object-position:50% 0}
+.req{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;padding-bottom:24px}.req .big{margin:44px 0 28px}
+#empty{font-size:15px}
+#list li{display:grid;grid-template-columns:56px 1fr auto auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.3}
+#list img{aspect-ratio:1}#list button{border:0;background:none;padding:12px 0}#list button:hover{text-decoration:underline;text-underline-offset:4px}
+#list span{font-variant-numeric:tabular-nums}
+#sum{padding-top:12px;font-size:15px}#sum dt,#sum dd{border:0;padding:3px 0}#stot{font-size:18px}
+form{display:grid;font-size:15px}form label{margin-bottom:6px}
+form input{width:100%;height:46px;border:1px solid var(--ink);background:none;padding:0 12px;border-radius:0;font-size:16px}form>input{margin-bottom:16px}
+.join{display:grid;grid-template-columns:1fr 120px}.join button{border:1px solid var(--ink);border-left:0;background:none;border-radius:0}.join button:hover{background:var(--ink);color:#fff}
+#msg{margin-top:10px}#msg:empty{display:none}
+
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+footer{margin:clamp(80px,11vw,150px) var(--g) 0;border-top:1px solid var(--line);padding:16px 0 28px}
+.word{display:block;font-size:20px;letter-spacing:-.02em;font-weight:500;text-decoration:none;margin-bottom:28px}
+footer>p,footer details{font-size:15px}footer summary{display:inline-block;font-size:15px;padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+
+/* Sticky, as on incommonwith.com: the label and its rule wait under the header until the section ends */
+.row>:first-child{position:sticky;top:74px;align-self:start;z-index:1}
+.buy,.stick,.duo img:first-child{position:sticky;top:74px;align-self:start}
+.stick{top:64px}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature,.dark{grid-template-columns:1fr}.shots img{aspect-ratio:4/3}.buy,.stick{position:static}.dark img{min-height:0;aspect-ratio:4/3}}
+/* Phone. Type, margins and menu follow incommonwith.com at 390px: 14 for text and labels, 18 for leads, 22 and 26 for statements */
+.box,#menu:not([open]){display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){
+  :root{--g:20px}
+  html{scroll-padding-top:72px}
+  html:has(#menu[open]){overflow:hidden}
+  body{font-size:14px;line-height:1.4}
+  .label,.small,.text,.add,#empty,#list li,#sum,form,footer>p,footer details,footer summary{font-size:14px;line-height:1.4}
+  .lead,h3,.grid h3{font-size:18px;line-height:1.25}
+  .big,.buy h3{font-size:22px;line-height:1.25}
+  .say .big,h1,.price strong{font-size:26px;line-height:1.2}
+  .brand,.word{font-size:20px}
+
+  header{grid-template-columns:1fr auto;height:68px}
+  header nav,header .bag{display:none}
+  .box{display:grid;grid-template-columns:44px 72px;border:1px solid;line-height:1}
+  .box>*{display:grid;place-items:center;height:42px;padding:0}
+  header .box a:hover{text-decoration:none}
+  .box a{text-decoration:none}
+  .box button{border:0;border-left:1px solid;background:none;border-radius:0;-webkit-tap-highlight-color:transparent}
+  /* Keyboard focus fills the cell; an outer ring would double the box's own line */
+  .box>:focus-visible{outline:0;background:#f8f7f1;color:var(--ink)}
+  header.solid .box>:focus-visible{background:var(--ink);color:#f8f7f1}
+
+  #menu{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0 20px 20px;border:0;background:var(--ink);color:#f8f7f1;overflow-y:auto;overscroll-behavior:contain}
+  #menu:focus,.bar:focus{outline:0}
+  /* The ground and top bar switch at once, only the links fade, so Menu and Close never overlap */
+  #menu[open]{display:flex;flex-direction:column}#menu[open]>:not(.bar){animation:menu .25s ease-out}
+  #menu a{text-decoration:none}
+  .bar{display:flex;justify-content:space-between;align-items:center;flex:none;height:68px}
+  .bar .brand{padding:12px 0}
+  /* Rows already have rules, so keyboard focus underlines the words instead of drawing a frame */
+  #menu :is(a,summary):focus-visible{outline:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+  #menu .box a:focus-visible{text-decoration:none}
+  #menu ul{flex:none}
+  .m-big{margin-top:48px}.m-mid{margin-top:40px}
+  .m-big>li,.m-mid>li{border-top:1px solid #f8f7f1}.m-mid>li,#mkat li{border-top:1px solid #f8f7f14d}
+  .m-big>li>a,.m-big summary{display:flex;justify-content:space-between;align-items:center;min-height:57px;font-size:24px;line-height:1.2}
+  .m-big summary::after{content:"";width:13px;height:13px;margin-right:16px;background:linear-gradient(currentColor,currentColor) 50%/100% 1px no-repeat,linear-gradient(currentColor,currentColor) 50%/1px 100% no-repeat}
+  .m-big details[open] summary::after{background-size:100% 1px,0 0}
+  .m-mid a,#mkat a{display:flex;align-items:center;min-height:52px;font-size:18px;line-height:1.2}
+  #mkat{padding-bottom:24px}
+  .m-end{margin-top:auto;padding:28px 0 8px}
+
+  .hero-in{grid-template-columns:1fr;gap:16px;bottom:20px}.hero img{object-position:46% 50%}.hero p{margin-bottom:8px}
+  .text{padding:12px 0}.text::before{content:"→" / "";margin-right:10px}
+
+  .row{display:block;margin-top:88px}
+  .row>:first-child{position:static;margin:0;padding-top:12px}.row>:nth-child(2){border-top:0;padding-top:36px}
+  .strip{margin-top:36px;gap:20px}figure{flex-basis:64vw}figcaption{font-size:22px;padding-top:12px}.arrows{display:none}
+
+  /* Featured: the description sits beside the second photo */
+  .feature{grid-template-columns:1fr 1fr;gap:0 16px}.shots,.buy{display:contents}
+  .feature>*>*{grid-column:1/-1}
+  .shots img:first-child{aspect-ratio:1;grid-row:1}
+  .buy h3{grid-row:2;margin:14px 0 16px}
+  .buy>h3+p{grid-area:3/1;font-size:18px;line-height:1.25}
+  .shots img:last-child{grid-area:3/2;aspect-ratio:3/4}
+  .price{margin:24px 0 20px}.buy dl{margin-bottom:12px}.buy .add{justify-self:start}
+
+  .row#catalog>:nth-child(2){padding-top:16px}
+  .filter{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:20px}.filter button{padding:12px 0}
+  .grid{gap:32px 12px}.grid h3{font-size:14px;line-height:1.4}.grid p{font-size:14px;line-height:1.4}
+  /* The bar sits under the photo instead of covering it, and always shows */
+  .pic{margin-bottom:10px}
+  .pic .add,.pic .add[aria-pressed=false]{position:static;width:100%;padding:0 12px;opacity:1;transform:none}
+  .pic .add[aria-pressed=false]{background:#efece4}
+
+  .trio,.notes,.say,.say2,.req{grid-template-columns:minmax(0,1fr)}
+  .trio{gap:0;margin-top:40px}
+  .trio li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 16px;border-top:1px solid var(--line);padding:12px 0 32px;align-content:start;grid-template-rows:auto auto 1fr}
+  .trio li>*{grid-column:2}.trio img{grid-area:1/1/span 3;margin:0;aspect-ratio:4/5}.trio h3{margin:14px 0 8px}
+  .notes{gap:28px;margin-top:40px}.notes h3{margin-bottom:8px}.notes p,.trio li>p:last-child{padding-right:0}.notes dl{max-width:none}
+  .band{margin-top:88px}.band .notes{margin-top:48px}
+  .say{gap:32px;padding-top:0}.say img{justify-self:start;width:46%}
+  .dark{margin-top:48px}.dark div{padding:36px 20px 48px}.dark h2{font-size:24px;margin-bottom:20px}.dark p{margin-top:12px}
+  .say2{gap:16px}.duo{margin-top:28px}
+  .req{gap:40px}.req .big{margin:0 0 24px}
+  footer{margin-top:88px}
+}
+@media(min-width:761px){#menu{display:none!important}}
+@keyframes menu{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}

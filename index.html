@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>Room on Loan, designer furniture rental</title>
+<meta name="claude:search" content="Concept landing page for a premium home furniture rental business, in US English with prices in US dollars. Visitors browse rooms and a catalog, compare monthly rent by term, build a rental list, read the deposit and return terms, and see an appointment form. Minimalist look with warm interior photography, off-white and stone grounds, and deep maroon text. Also: furniture subscription website, furniture leasing page.">
+<meta name="description" content="Designer sofas, chairs, and tables, rented by the month. Delivered, placed, and picked up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="top">
+  <a class="brand" href="#top">Room on Loan</a>
+  <nav aria-label="Main">
+    <a href="#rooms">Rooms</a><a href="#catalog">Catalog</a><a href="#how">How it works</a><a href="#terms">Terms</a>
+  </nav>
+  <a class="bag" href="#request">Rental list (<span data-count>0</span>)</a>
+  <div class="box">
+    <a href="#request"><span class="vh">Rental list, pieces: </span><span data-count>0</span></a>
+    <button type="button" id="open" aria-haspopup="dialog">Menu</button>
+  </div>
+</header>
+
+<dialog id="menu" aria-label="Menu">
+  <div class="bar" tabindex="-1" autofocus>
+    <a class="brand" href="#top">Room on Loan</a>
+    <div class="box">
+      <a href="#request"><span class="vh">Rental list, pieces: </span><span data-count>0</span></a>
+      <button type="button" id="close">Close</button>
+    </div>
+  </div>
+  <ul class="m-big">
+    <li><a href="#rooms">Rooms</a></li>
+    <li><details><summary>Catalog</summary><ul id="mkat"></ul></details></li>
+    <li><a href="#how">How it works</a></li>
+  </ul>
+  <ul class="m-mid">
+    <li><a href="#why">Why rent</a></li>
+    <li><a href="#terms">Rental terms</a></li>
+    <li><a href="#visit">Visit us</a></li>
+  </ul>
+  <a class="m-end" href="#request">Book an appointment</a>
+</dialog>
+
+<main id="main">
+<section class="hero">
+  <img src="img/lounge.jpg" alt="Wood-paneled living room with a dark sofa, a round ottoman, and a lake beyond the windows" fetchpriority="high">
+  <div class="hero-in">
+    <h1>Designer furniture for your home, rented by the month</h1>
+    <div>
+      <p>Sofas, chairs, and tables in leather, wool, and solid wood. Delivered, placed, and picked up when you’re done.</p>
+      <a class="text" href="#catalog">Explore the catalog</a>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="rooms">
+  <h2 class="label">Our rooms</h2>
+  <div>
+    <p class="lead">Each room begins with one piece and builds outward from its material. Rent the full arrangement, or only the parts your space is missing.</p>
+    <div class="strip" id="strip" tabindex="0" role="group" aria-label="Rooms, scroll sideways">
+      <figure><img src="img/makan.jpg" alt="Dining table with upholstered armchairs beside a wall of books"><figcaption>Dining room</figcaption></figure>
+      <figure><img src="img/perpus.jpg" alt="Blue sofa and wood armchair near a bookcase" style="object-position:22% 50%"><figcaption>Library</figcaption></figure>
+      <figure><img src="img/santai.jpg" alt="Upholstered lounge chair in a quiet, shaded corner"><figcaption>Reading corner</figcaption></figure>
+      <figure><img src="img/pintu.jpg" alt="Large living room with a white sofa and red rug" style="object-position:52% 50%"><figcaption>Living room</figcaption></figure>
+    </div>
+    <div class="arrows"><button type="button" data-go="-1" aria-label="Previous room">←</button><button type="button" data-go="1" aria-label="Next room">→</button></div>
+  </div>
+</section>
+
+<section class="row" id="featured">
+  <h2 class="label">Featured</h2>
+  <div class="feature">
+    <div class="shots"><img src="img/p-biru.jpg" alt="Pale gray two-seat sofa in a bright living room"><img src="img/p-biru-detail.jpg" alt="Seat cushion and arm of the sofa, close up" loading="lazy"></div>
+    <div class="buy">
+      <h3>Two-Seat Sofa</h3>
+      <p>A plainspoken sofa with deep cushions and a pale gray weave. Its narrow arms suit apartments and larger rooms alike.</p>
+      <fieldset id="dur"><legend>Rental term</legend>
+        <label><input type="radio" name="d" id="d3" value="3"><span>3 months</span></label>
+        <label><input type="radio" name="d" id="d6" value="6" checked><span>6 months</span></label>
+        <label><input type="radio" name="d" id="d12" value="12"><span>12 months</span></label>
+      </fieldset>
+      <p class="price"><strong id="fprice"></strong> per month</p>
+      <dl><dt>Dimensions</dt><dd>71″ W × 35″ D × 32″ H</dd><dt>Materials</dt><dd>Woven fabric, wood</dd><dt>Deposit</dt><dd id="fdep"></dd></dl>
+      <button class="add" type="button" data-add="sofa2"></button>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="catalog">
+  <div class="side">
+    <h2 class="label">Catalog</h2>
+    <div class="filter" id="filter" role="group" aria-label="Filter the catalog"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="row" id="how">
+  <h2 class="label">How it works</h2>
+  <div>
+    <p class="lead">Rent good furniture for as long as it suits you, then change it when your home changes.</p>
+    <ol class="trio">
+      <li><p class="small">Step 1</p><img src="img/m-leather.jpg" alt="Tufted tan leather" loading="lazy"><h3>Choose your pieces</h3><p class="small">Start with a material you like to live with, or send us a floor plan and we’ll suggest an arrangement. Then pick a term of 3, 6, or 12 months.</p></li>
+      <li><p class="small">Step 2</p><img src="img/flex.jpg" alt="Gray sofa and round table seen through a doorway" loading="lazy" style="object-position:50% 85%"><h3>We handle the rest</h3><p class="small">We carry everything in, assemble it, and place it where you want it. Before we leave, we photograph each piece and give you a copy of the record.</p></li>
+      <li><p class="small">Step 3</p><img src="img/m-wool.jpg" alt="Yellow woven upholstery with covered buttons" loading="lazy"><h3>Extend, exchange, or return</h3><p class="small">Tell us two weeks before your term ends. Keep a piece longer, trade it for another, or have us pick it up.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <div class="row">
+    <h2 class="label">Why rent</h2>
+    <div>
+      <div class="say">
+        <div>
+          <p class="big">Live with better furniture without buying all of it. A sofa, a leather chair, and a side table come to <span id="extot"></span> a month on a 12-month term, with delivery, assembly, and pickup included.</p>
+          <a class="text" href="#catalog">See the catalog</a>
+        </div>
+        <img src="img/repair.jpg" alt="Upholsterer working a panel of leather at a sewing table" loading="lazy" style="object-position:62% 50%">
+      </div>
+      <div class="notes">
+        <div><h3>Lower cost up front</h3><dl class="small" id="ex"></dl></div>
+        <div><h3>Made to last, and to be repaired</h3><p class="small">When a piece comes back, we clean it, mend it, and send it to its next home. A good chair should have more than one life.</p></div>
+        <div><h3>Room to change</h3><p class="small">Add a table when you move, or return a sofa when you don’t need it. Your monthly rent adjusts with the pieces you keep.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="care">
+  <img src="img/kulit.jpg" alt="Dark brown tufted leather sofa and an upholstered wood armchair" loading="lazy">
+  <div class="stick">
+    <h2>Leather softens. Wood deepens in color.</h2>
+    <p>We choose materials that take on character with use. Fine scratches and a gradual change in tone are part of living with them, and they never come out of your deposit.</p>
+    <p>Tears, breaks, and stains that won’t lift are another matter. We’ll look at the piece with you and share the repair cost first.</p>
+  </div>
+</section>
+
+<section class="row" id="terms">
+  <h2 class="label">Rental terms</h2>
+  <div>
+    <p class="lead">Here’s everything to know before a piece comes home with you.</p>
+    <div class="notes">
+      <div><h3>Deposit</h3><p class="small">One month’s rent, paid when you confirm. We return it within 14 days of pickup, less any repair costs we’ve agreed with you.</p></div>
+      <div><h3>Minimum term</h3><p class="small">Three months. The longer you rent, the lower the monthly rate.</p></div>
+      <div><h3>Delivery</h3><p class="small">Delivery, assembly, and pickup are included within the city. Farther out, we quote by distance.</p></div>
+      <div><h3>Damage</h3><p class="small">Let us know as soon as it happens. Most things can be repaired.</p></div>
+      <div><h3>Returns</h3><p class="small">Give us two weeks’ notice and we’ll arrange pickup for the last day of your term. If you keep a piece past that date, it continues at your current monthly rate.</p></div>
+      <div><h3>Keeping a piece</h3><p class="small">Some pieces can be purchased. Ask for a price before your term ends.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="visit">
+  <h2 class="label">Visit us</h2>
+  <div>
+    <div class="say2">
+      <p class="big">Sit in it before you sign for it</p>
+      <div><p class="lead">Visit the showroom and we’ll set aside the pieces on your list. Bring a floor plan, a swatch, or a photo of the room you have in mind.</p><a class="text" href="#request">Book an appointment</a></div>
+    </div>
+    <div class="duo">
+      <img src="img/m-log.jpg" alt="Edge of a live-edge wood table" loading="lazy">
+      <img src="img/visit.jpg" alt="Long gray sofa and yellow armchair against a brick wall" loading="lazy" style="object-position:38% 50%">
+    </div>
+  </div>
+</section>
+
+<section class="row" id="request">
+  <h2 class="label">Appointment</h2>
+  <div class="req">
+    <div>
+      <p id="empty">Your rental list is empty. <a href="#catalog">Browse the catalog</a></p>
+      <ul id="list"></ul>
+      <dl id="sum" hidden><dt id="sdur"></dt><dd id="stot"></dd><dt>Refundable deposit</dt><dd id="sdep"></dd></dl>
+    </div>
+    <div>
+      <p class="big">Leave your name and number, and we’ll arrange a time.</p>
+      <form id="form">
+        <label for="name">Name</label><input id="name" name="name" autocomplete="name" required>
+        <label for="phone">Phone or WhatsApp</label>
+        <div class="join"><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><button type="submit">Book</button></div>
+        <p id="msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="word" href="#top">Room on Loan</a>
+  <p>Concept page. The name, prices, dimensions, and terms are samples.</p>
+  <details><summary>Photo credits</summary><p id="credits"></p></details>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
