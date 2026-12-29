@@ -27,7 +27,7 @@ const simpan=()=>{try{localStorage.setItem('room-on-loan',JSON.stringify({dur,pi
 const KAT=['All',...new Set(BARANG.map(b=>b.k).filter(Boolean))];
 $('#filter').innerHTML=KAT.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');
 $('#mkat').innerHTML=KAT.map(k=>`<li><a href="#catalog" data-cat="${k}">${k==='All'?'All pieces':k}</a></li>`).join('');
-$('#grid').innerHTML=BARANG.filter(b=>b.k).map((b,i)=>`<article data-kat="${b.k}"><h3><span class="no">N°${String(i+1).padStart(3,'0')}</span> ${b.n}</h3><div><div class="pic"><img src="img/${b.f}.jpg" alt="${b.alt||b.n}" loading="lazy"><button class="add" type="button" data-add="${b.id}"></button></div><p>From ${rp(b.h)} / month</p></div></article>`).join('');
+$('#grid').innerHTML=BARANG.filter(b=>b.k).map(b=>`<article data-kat="${b.k}"><div class="pic"><img src="img/${b.f}.jpg" alt="${b.alt||b.n}" loading="lazy"><button class="add" type="button" data-add="${b.id}"></button></div><h3>${b.n}</h3><p>From ${rp(b.h)} / month</p></article>`).join('');
 
 const EX=['empire','leatherette','drum'].map(i=>BARANG.find(b=>b.id===i));
 $('#ex').innerHTML=EX.map(b=>`<dt>${b.n}</dt><dd>${rp(b.h)}</dd>`).join(''); $('#extot').textContent=rp(EX.reduce((a,b)=>a+b.h,0));
@@ -39,8 +39,7 @@ function gambar(){
   $$('[data-add]').forEach(b=>{const on=pilih.has(b.dataset.add);b.innerHTML=(on?'On your list':'Add to list')+`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${on?'M1.5 8.5l4.5 4.5L14.5 3.5':'M8 1v14M1 8h14'}"/></svg>`;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',b.textContent+': '+BARANG.find(x=>x.id===b.dataset.add).n)});
   $$('[data-count]').forEach(e=>e.textContent=isi.length);
   $$('#filter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kat));
-  // Column widths rotate row by row, so the pattern is counted over the pieces on show, not over the whole catalog
-  let urut=0;$$('#grid article').forEach(a=>{a.hidden=kat!=='All'&&a.dataset.kat!==kat;if(!a.hidden)a.dataset.pos=urut++%12});
+  $$('#grid article').forEach(a=>a.hidden=kat!=='All'&&a.dataset.kat!==kat);
   $('#empty').hidden=isi.length>0; $('#sum').hidden=!isi.length;
   $('#list').innerHTML=isi.map(b=>`<li><img src="img/${b.f}.jpg" alt="" style="object-position:${b.pos||'50% 50%'}"><div>${b.n}</div><span>${rp(harga(b))}</span><button type="button" data-del="${b.id}" aria-label="Remove ${b.n}">Remove</button></li>`).join('');
   $('#sdur').textContent=`Per month, ${dur}-month term`; $('#stot').textContent=rp(tot); $('#sdep').textContent=rp(tot);
