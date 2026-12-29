@@ -3,16 +3,20 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 // h = monthly rent in USD on a 12-month term. Shorter terms are multiplied by the factors below.
 const FAKTOR={3:1.3,6:1.15,12:1};
 const BARANG=[
- {id:'sofa2',n:'Two-Seat Sofa',k:'',h:120,f:'p-biru'},
- {id:'kulit',n:'Tufted Leather Chair',k:'Chairs',h:145,f:'p-kulit',pos:'50% 42%'},
- {id:'ottoman',n:'Lounge Chair and Ottoman',k:'Chairs',h:185,f:'p-ottoman'},
- {id:'kuning',n:'Curved Sofa, Yellow',k:'Sofas',h:160,f:'p-kuning',pos:'100% 50%'},
- {id:'lapis',n:'Low Plywood Chair',k:'Chairs',h:75,f:'p-lapis',pos:'50% 35%'},
- {id:'bundar',n:'Round Side Table',k:'Tables',h:35,f:'p-bundar',pos:'0 50%'},
- {id:'batang',n:'Live-Edge Side Table',k:'Tables',h:30,f:'p-samping',pos:'50% 92%'}
+ {id:'armchair',n:'Teak and Cane Armchairs, Pair',k:'',h:90,f:'armchair',pos:'65% 50%'},
+ {id:'captain',n:'Captain’s Chairs, Pair',k:'Chairs',h:75,f:'p-captain',alt:'Two teak and cane chairs on curved metal frames'},
+ {id:'credenza',n:'French Country Credenza',k:'Storage',h:160,f:'p-credenza',alt:'One end of a long solid wood credenza, close up'},
+ {id:'drum',n:'Mango Wood End Table',k:'Tables',h:25,f:'p-drum'},
+ {id:'pedestal',n:'Marble-Top Pedestal',k:'Tables',h:20,f:'p-pedestal',alt:'Turned wood side table with a round marble top'},
+ {id:'leatherette',n:'Leatherette Armchairs, Pair',k:'Chairs',h:50,f:'p-leather'},
+ {id:'empire',n:'French Empire Sofa',k:'Sofas',h:135,f:'p-empire'},
+ {id:'liveedge',n:'Live-Edge Table, 2 Benches',k:'Tables',h:115,f:'p-liveedge'},
+ {id:'biedermeier',n:'Biedermeier Chairs, Pair',k:'Chairs',h:175,f:'p-biedermeier',alt:'Two wood armchairs with black and gold striped seats'},
+ {id:'oval',n:'Oval Coffee Table',k:'Tables',h:20,f:'p-oval'},
+ {id:'hepplewhite',n:'Hepplewhite Sofa',k:'Sofas',h:270,f:'p-hepplewhite'},
+ {id:'desk',n:'Regency Writing Desk',k:'Tables',h:90,f:'p-desk'},
+ {id:'mcm',n:'Midcentury Credenza',k:'Storage',h:75,f:'p-mcm'}
 ];
-const KREDIT=[['repair','Wilfredo Rodríguez','CC0'],['flex','Breather','CC0'],['visit','Justin Schüler','CC0'],['santai','Henry McIntosh','CC0'],['lounge','Simon Rae','CC0'],['kulit','Sabri Tuzcu','CC0'],['perpus','Ben Garratt','CC0'],['pintu','David Hellmann','CC0'],['p-samping','Atilla Taskiran','CC0'],['p-bundar','Kari Shea','CC0'],['p-kuning','Christelle Bourgeois','CC0'],['p-biru','Naomi Hébert','CC0'],['p-lapis','Hiart','CC0'],
- ['makan','John Lord','CC BY 2.0','File:Finn_Juhl_House_interior.jpg'],['p-kulit','Luistxo','CC BY-SA 4.0','File:Barcelona_chair,_Guggenheim_Bilbao.jpg'],['p-ottoman','sailko','CC BY 2.5','File:Ngv_design,_charles_eames_and_herman_miller,_lounge_chair_670,_1956.JPG']];
 const rp=n=>'$'+n.toLocaleString('en-US');
 const harga=b=>Math.round(b.h*FAKTOR[dur]);
 let dur=6, pilih=new Set(), kat='All';
@@ -23,10 +27,9 @@ const simpan=()=>{try{localStorage.setItem('room-on-loan',JSON.stringify({dur,pi
 const KAT=['All',...new Set(BARANG.map(b=>b.k).filter(Boolean))];
 $('#filter').innerHTML=KAT.map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');
 $('#mkat').innerHTML=KAT.map(k=>`<li><a href="#catalog" data-cat="${k}">${k==='All'?'All pieces':k}</a></li>`).join('');
-$('#grid').innerHTML=BARANG.filter(b=>b.k).map(b=>`<article data-kat="${b.k}"><div class="pic"><img src="img/${b.f}.jpg" alt="${b.n}" loading="lazy" style="object-position:${b.pos||'50% 50%'}"><button class="add" type="button" data-add="${b.id}"></button></div><h3>${b.n}</h3><p>From ${rp(b.h)} / month</p></article>`).join('');
-$('#credits').innerHTML='Stand-in photos from Wikimedia Commons, some cropped: '+KREDIT.map(([,o,l,p])=>p?`<a href="https://commons.wikimedia.org/wiki/${p}">${o}</a> (${l})`:`${o} (${l})`).join(', ')+'.';
+$('#grid').innerHTML=BARANG.filter(b=>b.k).map((b,i)=>`<article data-kat="${b.k}"><h3><span class="no">N°${String(i+1).padStart(3,'0')}</span> ${b.n}</h3><div><div class="pic"><img src="img/${b.f}.jpg" alt="${b.alt||b.n}" loading="lazy"><button class="add" type="button" data-add="${b.id}"></button></div><p>From ${rp(b.h)} / month</p></div></article>`).join('');
 
-const EX=['sofa2','kulit','bundar'].map(i=>BARANG.find(b=>b.id===i));
+const EX=['empire','leatherette','drum'].map(i=>BARANG.find(b=>b.id===i));
 $('#ex').innerHTML=EX.map(b=>`<dt>${b.n}</dt><dd>${rp(b.h)}</dd>`).join(''); $('#extot').textContent=rp(EX.reduce((a,b)=>a+b.h,0));
 
 function gambar(){
@@ -36,9 +39,10 @@ function gambar(){
   $$('[data-add]').forEach(b=>{const on=pilih.has(b.dataset.add);b.innerHTML=(on?'On your list':'Add to list')+`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${on?'M1.5 8.5l4.5 4.5L14.5 3.5':'M8 1v14M1 8h14'}"/></svg>`;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',b.textContent+': '+BARANG.find(x=>x.id===b.dataset.add).n)});
   $$('[data-count]').forEach(e=>e.textContent=isi.length);
   $$('#filter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kat));
-  $$('#grid article').forEach(a=>a.hidden=kat!=='All'&&a.dataset.kat!==kat);
+  // Column widths rotate row by row, so the pattern is counted over the pieces on show, not over the whole catalog
+  let urut=0;$$('#grid article').forEach(a=>{a.hidden=kat!=='All'&&a.dataset.kat!==kat;if(!a.hidden)a.dataset.pos=urut++%12});
   $('#empty').hidden=isi.length>0; $('#sum').hidden=!isi.length;
-  $('#list').innerHTML=isi.map(b=>`<li><img src="img/${b.f}.jpg" alt="" style="object-position:${b.pos||'45% 50%'}"><div>${b.n}</div><span>${rp(harga(b))}</span><button type="button" data-del="${b.id}" aria-label="Remove ${b.n}">Remove</button></li>`).join('');
+  $('#list').innerHTML=isi.map(b=>`<li><img src="img/${b.f}.jpg" alt="" style="object-position:${b.pos||'50% 50%'}"><div>${b.n}</div><span>${rp(harga(b))}</span><button type="button" data-del="${b.id}" aria-label="Remove ${b.n}">Remove</button></li>`).join('');
   $('#sdur').textContent=`Per month, ${dur}-month term`; $('#stot').textContent=rp(tot); $('#sdep').textContent=rp(tot);
 }
 document.addEventListener('click',e=>{

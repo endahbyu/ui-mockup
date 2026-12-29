@@ -71,10 +71,14 @@ dt,dd{border-top:1px solid var(--line);padding:9px 0}dd{text-align:right;font-va
 .filter button{border:0;background:none;padding:7px 0;color:var(--soft)}
 .filter button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .filter [aria-pressed=true]{color:var(--ink)}.filter [aria-pressed=true]::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:8px;vertical-align:2px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 12px}
-.grid article{display:flex;flex-direction:column}
-.pic{position:relative;overflow:hidden;margin-bottom:12px}.pic img{aspect-ratio:1;transition:transform .6s}.grid article:hover img{transform:scale(1.03)}
-.grid h3{font-size:19px;line-height:1.35}.grid p{color:var(--soft)}
+/* Catalog: numbered labels above photos of three widths. Tops line up, bottoms don't, and the widths rotate each row */
+.grid{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:0 12px}
+.grid article{display:grid;grid-row:span 2;grid-template-rows:subgrid;grid-column:span 8;margin-bottom:56px}
+.grid :is([data-pos="0"],[data-pos="5"],[data-pos="7"],[data-pos="9"]){grid-column:span 9}
+.grid :is([data-pos="1"],[data-pos="3"],[data-pos="8"],[data-pos="10"]){grid-column:span 7}
+.no{margin-right:10px;font-size:12px;font-variant-numeric:tabular-nums}
+.pic{position:relative;overflow:hidden;margin-bottom:10px;background:#e9e4db}.pic img{background:none;transition:transform .6s}.grid article:hover img{transform:scale(1.03)}
+.grid h3{align-self:end;padding-bottom:8px;font-size:15px;font-weight:500;line-height:1.35}.grid p{color:var(--soft)}
 
 .small{font-size:15px;line-height:1.4}
 .big{font-size:clamp(22px,1.9vw,26px);line-height:1.25;text-wrap:pretty}
@@ -137,7 +141,7 @@ footer>p,footer details{font-size:15px}footer summary{display:inline-block;font-
 .buy,.stick,.duo img:first-child{position:sticky;top:74px;align-self:start}
 .stick{top:64px}
 
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature,.dark{grid-template-columns:1fr}.shots img{aspect-ratio:4/3}.buy,.stick{position:static}.dark img{min-height:0;aspect-ratio:4/3}}
+@media(max-width:1000px){.grid article,.grid article[data-pos]{grid-column:span 11}.grid :is([data-pos="0"],[data-pos="3"],[data-pos="4"],[data-pos="7"],[data-pos="8"],[data-pos="11"]){grid-column:span 13!important}.feature,.dark{grid-template-columns:1fr}.shots img{aspect-ratio:4/3}.buy,.stick{position:static}.dark img{min-height:0;aspect-ratio:4/3}}
 /* Phone. Type, margins and menu follow incommonwith.com at 390px: 14 for text and labels, 18 for leads, 22 and 26 for statements */
 .box,#menu:not([open]){display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -147,7 +151,7 @@ footer>p,footer details{font-size:15px}footer summary{display:inline-block;font-
   html:has(#menu[open]){overflow:hidden}
   body{font-size:14px;line-height:1.4}
   .label,.small,.text,.add,#empty,#list li,#sum,form,.foot,footer>p,footer details,footer summary{font-size:14px;line-height:1.4}
-  .lead,h3,.grid h3{font-size:18px;line-height:1.25}
+  .lead,h3{font-size:18px;line-height:1.25}
   .big,.buy h3{font-size:22px;line-height:1.25}
   .say .big,h1,.price strong{font-size:26px;line-height:1.2}
   .brand{font-size:20px}
@@ -201,7 +205,7 @@ footer>p,footer details{font-size:15px}footer summary{display:inline-block;font-
 
   .row#catalog>:nth-child(2){padding-top:16px}
   .filter{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:20px}.filter button{padding:12px 0}
-  .grid{gap:32px 12px}.grid h3{font-size:14px;line-height:1.4}.grid p{font-size:14px;line-height:1.4}
+  .grid article{margin-bottom:36px}.grid h3{font-size:14px;line-height:1.4}.no{display:block;margin:0 0 2px}.grid p{font-size:14px;line-height:1.4}
   /* The bar sits under the photo instead of covering it, and always shows */
   .pic{margin-bottom:10px}
   .pic .add,.pic .add[aria-pressed=false]{position:static;width:100%;padding:0 12px;opacity:1;transform:none}

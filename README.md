@@ -4,4 +4,4 @@ Concept landing page for a designer furniture rental business. Plain HTML, CSS, 
 
 Preview: https://endahbyu.github.io/ui-mockup/
 
-Prices, dimensions, and terms are samples, and the appointment form doesn't send anything. Photos are stand-ins from Wikimedia Commons; credits are in the page footer.
+Rental prices and terms are samples, and the appointment form doesn't send anything. Photos: JW Home (jwhome.io).
